@@ -1,3 +1,29 @@
+-- ==========================================
+-- 1. DROP (eliminar objetos anteriores si existen)
+-- ==========================================
+IF DB_ID('Ventas_Tech_DB') IS NOT NULL
+BEGIN
+    USE Ventas_Tech_DB;
+    IF OBJECT_ID('dbo.ventas', 'U') IS NOT NULL DROP TABLE dbo.ventas;
+    IF OBJECT_ID('dbo.productos', 'U') IS NOT NULL DROP TABLE dbo.productos;
+    IF OBJECT_ID('dbo.clientes', 'U') IS NOT NULL DROP TABLE dbo.clientes;
+    IF OBJECT_ID('dbo.categorias', 'U') IS NOT NULL DROP TABLE dbo.categorias;
+END
+GO
+
+USE master;
+GO
+
+IF DB_ID('Ventas_Tech_DB') IS NOT NULL
+BEGIN
+    ALTER DATABASE Ventas_Tech_DB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE Ventas_Tech_DB;
+END
+GO
+
+-- ==========================================
+-- 2. CREATE (base de datos y 4 tablas)
+-- ==========================================
 CREATE DATABASE Ventas_Tech_DB;
 GO
 
@@ -45,7 +71,9 @@ CREATE TABLE ventas (
 );
 GO
 
--- Insertar 4 categorías (IDs 1 a 4)
+-- ==========================================
+-- 3. INSERT (25 registros en total)
+-- ==========================================
 INSERT INTO categorias (nombre_categoria) VALUES
 ('Notebooks'),
 ('Periféricos'),
@@ -53,7 +81,6 @@ INSERT INTO categorias (nombre_categoria) VALUES
 ('Audio y Accesorios');
 GO
 
--- Insertar 6 clientes (IDs 1 a 6)
 INSERT INTO clientes (nombre, apellido, email) VALUES
 ('Lucía', 'Gómez', 'lucia.gomez@mail.com'),
 ('Martín', 'Pérez', 'martin.perez@mail.com'),
@@ -63,7 +90,6 @@ INSERT INTO clientes (nombre, apellido, email) VALUES
 ('Lucas', 'Martínez', 'lucas.martinez@mail.com');
 GO
 
--- Insertar 7 productos (IDs 1 a 7)
 INSERT INTO productos (id_categoria, nombre_producto, precio, stock, activo) VALUES
 (1, 'Notebook Lenovo IdeaPad 15"', 850.00, 12, 1),
 (1, 'Notebook HP Pavilion 14"', 920.00, 8, 1),
@@ -74,7 +100,6 @@ INSERT INTO productos (id_categoria, nombre_producto, precio, stock, activo) VAL
 (4, 'Auriculares Sony WH-CH520', 75.00, 18, 1);
 GO
 
--- Insertar 8 ventas (IDs 1 a 8)
 INSERT INTO ventas (id_cliente, id_producto, cantidad, precio_unitario) VALUES
 (1, 1, 1, 850.00),
 (2, 3, 2, 65.00),
@@ -85,13 +110,15 @@ INSERT INTO ventas (id_cliente, id_producto, cantidad, precio_unitario) VALUES
 (1, 6, 1, 360.00),
 (3, 3, 1, 65.00);
 GO
--- Ver datos de cada tabla
+
+-- ==========================================
+-- 4. VALIDACIÓN
+-- ==========================================
 SELECT * FROM categorias;
 SELECT * FROM clientes;
 SELECT * FROM productos;
 SELECT * FROM ventas;
 
--- Contar registros por tabla y verificar total (25)
 SELECT
     (SELECT COUNT(*) FROM categorias) AS total_categorias,
     (SELECT COUNT(*) FROM clientes) AS total_clientes,
